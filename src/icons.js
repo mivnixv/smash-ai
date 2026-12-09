@@ -1,0 +1,30 @@
+const paths = {
+  bolt: '<path d="m13 2-9 12h7l-1 8 10-12h-7z" fill="currentColor" stroke="none"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
+  pointer: '<path d="m5 3 14 9-7 1-3 7L5 3Z"/>',
+  hand: '<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a6 6 0 0 1-6 6h-1c-3 0-4-2-6-4l-3-4a1.5 1.5 0 0 1 2-2l2 2Z"/>',
+  square: '<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  circle: '<circle cx="12" cy="12" r="7"/>',
+  star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-3-5.5 3 1-6.2L3 9.6l6.2-.9Z"/>',
+  arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  'thick-arrow': '<path d="M3 9h10V5l8 7-8 7v-4H3z"/>',
+  line: '<path d="m5 19 14-14"/>',
+  calendar: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4m8-4v4M4 10h16m-12 4h2m4 0h2m-8 3h2"/>',
+  text: '<path d="M5 5h14M12 5v14m-4 0h8"/>',
+  group: '<rect x="3" y="4" width="18" height="16" rx="2" stroke-dasharray="3 3"/><path d="M8 9h8m-8 5h8"/>',
+  thread: '<rect x="8" y="3" width="8" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M12 9v3m-6 3v-3h12v3"/>',
+  eye: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  fit: '<path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  chevron: '<path d="m9 5 7 7-7 7"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/>',
+  search: '<circle cx="10" cy="10" r="5"/><path d="m14 14 5 5"/>',
+  settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#171620"/><circle cx="15" cy="17" r="2.5" fill="#171620"/>',
+  link: '<path d="M10 13a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-2 2m3 5a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l2-2"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/>',
+};
+export function icon(name, size = 18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.thread}</svg>`;
+}
