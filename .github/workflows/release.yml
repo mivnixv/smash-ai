@@ -25,7 +25,15 @@ jobs:
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      # Use the API archive so runners can check out the repository's SHA-256 revisions.
+      - name: Download source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}" > source.tar.gz
+          tar -xzf source.tar.gz --strip-components=1
+          rm source.tar.gz
       - uses: actions/setup-node@v4
         with:
           node-version: 22
