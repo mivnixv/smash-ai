@@ -31,3 +31,5 @@ npm run tauri build
 ```
 
 `npm run dev` opens the editor for browser development with the example session. Live sessions and the native SVG save dialog are available in the desktop build. The release workflow builds macOS DMGs for Apple Silicon and Intel, a Windows x64 NSIS installer, and a Debian/Ubuntu x64 package.
+
+Use `npm run tauri -- build --debug --no-bundle` to compile a desktop executable without packaging an installer. The release workflow builds both macOS architectures on Apple Silicon runners and caches Rust dependencies separately for each target. To warm the cache for future version tags, run **Desktop release** manually on `main` with publishing disabled. A version tag builds and publishes the installers.
